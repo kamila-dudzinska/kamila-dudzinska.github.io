@@ -687,3 +687,6 @@ main h2::after { width: 120%; margin-left: -10%; }
 @media (min-width: 761px) {
   .hero-inner { padding-left: 7.5%; gap: clamp(40px, 10vw, 140px); }
 }
+
+/* Kafelki projektów: obrazek o 10% wyższy (220px → 242px) */
+.project-card img { height: 242px; }
