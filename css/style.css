@@ -690,3 +690,8 @@ main h2::after { width: 120%; margin-left: -10%; }
 
 /* Kafelki projektów: obrazek o 10% wyższy (220px → 242px) */
 .project-card img { height: 242px; }
+
+/* Baner: odstęp zdjęcie–napisy mniejszy o 30%, całość o 25% bliżej lewej */
+@media (min-width: 761px) {
+  .hero-inner { padding-left: 5.6%; gap: clamp(28px, 7vw, 98px); }
+}
