@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="alternate" hreflang="en" href="https://kamila-dudzinska.github.io/projects/mobi.html">
+  <link rel="alternate" hreflang="pl" href="https://kamila-dudzinska.github.io/pl/projects/mobi.html">
 </head>
 <body>
 
@@ -21,6 +23,7 @@
         <li><a href="../index.html#about">About</a></li>
         <li><a href="../projects.html" aria-current="page">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li class="lang-switch"><span class="lang-on">EN</span> | <a href="../pl/projects/mobi.html" hreflang="pl" lang="pl">PL</a></li>
       </ul>
     </div>
   </nav>
@@ -43,21 +46,25 @@
             <li class="tag">pandas</li>
             <li class="tag">Outlook</li>
             <li class="tag">reportlab</li>
+            <li class="tag">Frankfurter API</li>
         </ul>
 
         <!-- Podsumowanie: problem → rozwiązanie → efekt -->
         <div class="summary">
           <div><h3>Problem</h3><p>Buyers often forget to post the goods receipt (GR) in SAP Ariba. Without it invoices can’t be paid, and chasing them one by one is repetitive work.</p></div>
-          <div><h3>Solution</h3><p>Mobi reads an SAP Ariba PO export, finds POs in status “ordered” with a delivery date older than 3 days and sends each requestor one e-mail with a table of all their POs.</p></div>
+          <div><h3>Solution</h3><p>Mobi reads an SAP Ariba PO export, finds POs in status “ordered” with a delivery date older than 3 days, skips small POs paid with Auto-GR and sends each requestor one e-mail with a table of all their POs.</p></div>
           <div><h3>Result</h3><p>With one click it saves significant FTE effort and gives administrators a real-time overview of the GR process.</p></div>
         </div>
 
+        <!-- Obrazek główny: górna część aktualnego raportu PDF (report.pdf z repozytorium) -->
         <img class="shot" src="../img/projects/mobi/report_admin.png" alt="Mobi – GR Missing Report">
 
           <h2>How it works</h2>
           <ol>
             <li>Reads PO data from a CSV export (SAP Ariba mock data from my generator).</li>
             <li>Finds POs in status “ordered” with a delivery date older than 3 days → GR missing.</li>
+            <li>Skips POs below 500 EUR – they are paid with Auto-GR, no manual GR needed.</li>
+            <li>Uses current ECB exchange rates from the Frankfurter API; without internet, fixed rates are used.</li>
             <li>Each requestor gets ONE e-mail with an HTML table of all their POs (PO, supplier, delivery date, amount + currency).</li>
             <li>The administrator gets a PDF report with statistics.</li>
             <li>Safe test mode (DRY_RUN = True) opens only 3 e-mail previews; real mode sends the reminders directly.</li>
@@ -72,12 +79,17 @@
             <li>Top 5 requestors with the most POs without GR</li>
           </ul>
 
-          <h2>What’s next</h2>
-          <p>Connect to an exchange-rate API to convert the blocked value to EUR – to show not only late payment, but also the currency risk of overdue invoices (“loss” or “win” based on the current rate).</p>
+          <h2>What’s new</h2>
+          <ul>
+            <li><strong>Auto-GR threshold (500 EUR)</strong> – POs below it are skipped, because they are paid without a manual GR.</li>
+            <li><strong>Live exchange rates</strong> from the Frankfurter API (ECB), with fixed rates as a fallback when offline.</li>
+          </ul>
 
           <h2>Screenshots</h2>
+          <figure><img class="shot" src="../img/projects/mobi/email_buyer.png" alt="E-mail to the buyer – all POs in one table" loading="lazy"><figcaption>E-mail to the buyer – all POs in one table</figcaption></figure>
+          <figure><img class="shot shot-narrow" src="../img/projects/mobi/report_full.png" alt="Full PDF report for the administrator" loading="lazy"><figcaption>Full PDF report for the administrator</figcaption></figure>
           <figure><img class="shot" src="../img/projects/mobi/admin_email.png" alt="E-mail to the administrator" loading="lazy"><figcaption>E-mail to the administrator</figcaption></figure>
-          <figure><img class="shot" src="../img/projects/mobi/mobi1.png" alt="Code – main" loading="lazy"><figcaption>Code – main</figcaption></figure>
+          <figure><img class="shot" src="../img/projects/mobi/api.png" alt="Code – currency rates from the Frankfurter API" loading="lazy"><figcaption>Code – currency rates from the Frankfurter API</figcaption></figure>
 
 
         <div class="project-actions">

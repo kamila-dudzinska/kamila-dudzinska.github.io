@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invio – automatyzacja Price Mismatch – Kamila Dudzińska</title>
+  <meta name="description" content="Automatyzuje analizę i wyjaśnianie różnic cenowych między zamówieniami a fakturami w dziale AP.">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="en" href="https://kamila-dudzinska.github.io/projects/invio.html">
+  <link rel="alternate" hreflang="pl" href="https://kamila-dudzinska.github.io/pl/projects/invio.html">
+</head>
+<body>
+
+  <!-- ===== Pasek nawigacji ===== -->
+  <nav class="nav">
+    <div class="container">
+      <a class="nav-brand" href="../index.html"><span class="diamond"></span><span class="full">Kamila Dudzińska</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">O mnie</a></li>
+        <li><a href="../projects.html" aria-current="page">Projekty</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+        <li class="lang-switch"><a href="../../projects/invio.html" hreflang="en" lang="en">EN</a> | <span class="lang-on">PL</span></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <!-- Tytuł z błękitną linią po lewej -->
+      <div class="page-title">
+        <h1>Invio – automatyzacja Price Mismatch</h1>
+        <p>Automatyzuje analizę i wyjaśnianie różnic cenowych między zamówieniami a fakturami w dziale AP.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container project-body">
+        <ul class="tags project-tags">
+            <li class="tag">Python</li>
+            <li class="tag">pandas</li>
+            <li class="tag">Outlook</li>
+            <li class="tag">reportlab</li>
+            <li class="tag">Frankfurter API</li>
+        </ul>
+
+        <!-- Podsumowanie: problem → rozwiązanie → efekt -->
+        <div class="summary">
+          <div><h3>Problem</h3><p>Różnice cenowe między zamówieniem (PO) a fakturą blokują płatności. Ręczne sprawdzanie setek pozycji i wysyłanie follow-upów do kupców zabiera mnóstwo czasu.</p></div>
+          <div><h3>Rozwiązanie</h3><p>Invio łączy dane zamówień z SAP Ariba z danymi faktur, szuka przyjętych PO z fakturą wstrzymaną, przelicza kwoty na EUR po aktualnych kursach EBC i wysyła każdemu requestorowi jeden mail ze wszystkimi jego PO poza tolerancją.</p></div>
+          <div><h3>Efekt</h3><p>Na danych testowych: 2 500 PO → 223 przyjęte PO z fakturą wstrzymaną → 172 różnice cenowe powyżej tolerancji → tylko 20 maili, po jednym na requestora. Do tego raport PDF ze statystykami dla administratora.</p></div>
+        </div>
+
+        <!-- Obrazek główny: górna część aktualnego raportu PDF (output/Statistics.pdf z repozytorium) -->
+        <img class="shot" src="../../img/projects/invio/report_invio.png" alt="Invio – raport Price Mismatch">
+
+          <h2>Jak działa program</h2>
+          <ol>
+            <li>Łączy tabelę zamówień (Ariba) z tabelą faktur po numerze PO.</li>
+            <li>Szuka zamówień ze statusem „received” (przyjęte) w Aribie i „hold” (wstrzymana) w tabeli faktur.</li>
+            <li>Przelicza wszystkie kwoty na EUR po aktualnych kursach EBC z API Frankfurter. Bez internetu używa kursów stałych.</li>
+            <li>Liczy różnicę kwot netto – w EUR i jako % kwoty zamówienia.</li>
+            <li>Jeżeli różnica jest większa niż 200 EUR lub 5% wartości zamówienia, PO trafia na listę requestora. Każdy requestor dostaje JEDEN mail z tabelką wszystkich swoich PO (numer PO, obie kwoty, różnica w EUR i w %).</li>
+            <li>Administrator dostaje raport PDF ze statystykami.</li>
+            <li>Bezpieczny tryb testowy: DRY_RUN = True otwiera tylko 1 podgląd maila – nic nie zostaje wysłane.</li>
+          </ol>
+
+          <h2>Raport zawiera</h2>
+          <ul>
+            <li>KPI: PO z fakturą, przyjęte PO z fakturą wstrzymaną, PO poza tolerancją, utworzone maile</li>
+            <li>Status faktur – wszystkie statusy</li>
+            <li>Price mismatch – kierunek (faktura powyżej / poniżej PO) i wielkość różnicy (%)</li>
+            <li>Różnica netto do wyjaśnienia – w podziale na waluty (w EUR)</li>
+            <li>5 requestorów z największą liczbą różnic cenowych</li>
+          </ul>
+
+          <h2>Nowości</h2>
+          <ul>
+            <li><strong>Jeden mail na requestora</strong> – wszystkie PO do wyjaśnienia w jednej tabelce HTML (172 maile → 20), tak samo jak w projekcie Mobi.</li>
+            <li><strong>Aktualne kursy walut</strong> z API Frankfurter (EBC), a bez internetu kursy stałe.</li>
+            <li><strong>Granica absolutna w EUR</strong> – różnica powyżej 200 EUR (lub 5% wartości PO) wymaga wyjaśnienia, niezależnie od waluty zamówienia.</li>
+            <li>Raport PDF korzysta z czcionki Calibri, dzięki czemu polskie znaki (ł, ń, ś…) wyświetlają się poprawnie.</li>
+            <li>Dane testowe mają adresy @example.com (domena zarezerwowana do testów), więc żaden mail nie trafi do prawdziwej osoby.</li>
+          </ul>
+
+          <h2>Zalety projektu</h2>
+          <ul>
+            <li>Odpowiada na realny problem operacyjny, w którym trzeba ciągle sprawdzać pozycje i wysyłać follow-upy</li>
+            <li>Pomaga ograniczyć zaległe faktury, a co za tym idzie – ryzyko kłopotów z dostawcami i utraty wizerunku</li>
+            <li>Napisany pod typowe środowisko korporacyjne z zalogowanym Outlookiem</li>
+            <li>Dedykowany SAP Ariba, ale łatwo go dopasować do raportów z dowolnej innej platformy</li>
+          </ul>
+
+          <h2>Zrzuty ekranu</h2>
+          <figure><img class="shot shot-narrow" src="../../img/projects/invio/report_full.png" alt="Pełny raport PDF dla administratora" loading="lazy"><figcaption>Pełny raport PDF dla administratora</figcaption></figure>
+          <figure><img class="shot" src="../../img/projects/invio/invio_main.png" alt="Kod – ładowanie, czyszczenie i łączenie danych" loading="lazy"><figcaption>Kod – ładowanie, czyszczenie i łączenie danych</figcaption></figure>
+
+
+        <div class="project-actions">
+          <a class="btn btn-dark" href="https://github.com/kamila-dudzinska/Invio" target="_blank" rel="noopener">Zobacz kod na GitHubie</a>
+          <a class="btn btn-ghost" href="../projects.html">← Wróć do projektów</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ===== Stopka / kontakt ===== -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="contact-wrap">
+      <h2>Kontakt</h2>
+      <ul class="contact-links">
+        <li><a href="mailto:kamila.dudzinska@onet.pl">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          kamila.dudzinska@onet.pl</a></li>
+        <li><a href="https://www.linkedin.com/in/kamila-dudzi%C5%84ska-856bb31b8/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn</a></li>
+        <li><a href="https://github.com/kamila-dudzinska" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.4-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.6 5.1 2 5.1 2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.6c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V23"/></svg>
+          GitHub</a></li>
+      </ul>
+      </div>
+      <p class="copyright">© 2026 Kamila Dudzińska</p>
+    </div>
+  </footer>
+
+</body>
+</html>
