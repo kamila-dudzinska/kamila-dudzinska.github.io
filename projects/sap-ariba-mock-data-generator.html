@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="alternate" hreflang="en" href="https://kamila-dudzinska.github.io/projects/sap-ariba-mock-data-generator.html">
+  <link rel="alternate" hreflang="pl" href="https://kamila-dudzinska.github.io/pl/projects/sap-ariba-mock-data-generator.html">
 </head>
 <body>
 
@@ -21,6 +23,7 @@
         <li><a href="../index.html#about">About</a></li>
         <li><a href="../projects.html" aria-current="page">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li class="lang-switch"><span class="lang-on">EN</span> | <a href="../pl/projects/sap-ariba-mock-data-generator.html" hreflang="pl" lang="pl">PL</a></li>
       </ul>
     </div>
   </nav>
@@ -46,51 +49,31 @@
             <li class="tag">Docker</li>
         </ul>
 
-        <!-- Podsumowanie: problem → rozwiązanie → efekt -->
-        <div class="summary">
-          <div><h3>Problem</h3><p>Procurement professionals moving into data analytics can’t practise on real corporate data – compliance rules, NDAs and GDPR stand in the way.</p></div>
-          <div><h3>Solution</h3><p>A Python tool that generates synthetic, production-grade PO datasets mirroring the data structure and business logic of SAP Ariba – with a GUI, a Windows .exe and an .msi installer.</p></div>
-          <div><h3>Result</h3><p>Up to 50,000 rows in less than a minute: a 100% compliant, realistic test environment ready for Power BI, Python, SQL or Excel.</p></div>
-        </div>
-
-        <!-- GIF ładuje się prosto z repozytorium projektu: podmiana pliku na GitHubie = nowy GIF na stronie -->
+        <!-- Obrazek główny -->
         <img class="shot" src="https://raw.githubusercontent.com/kamila-dudzinska/SAP-Ariba-Mock-Data-Generator-for-Procurement-Analytics/main/images/gui_g.gif" alt="Generator GUI in action">
 
-          <h2>Key features</h2>
+        <!-- Krótki opis: co to za projekt -->
+        <p class="project-intro">My flagship project: a Windows desktop app that creates realistic Purchase Order data in the SAP Ariba format – so anyone can practise procurement analytics without real company data.</p>
+
+        <!-- Podsumowanie: problem biznesowy → rozwiązanie → efekt -->
+        <div class="summary">
+          <div><h3>Business problem</h3><p>Procurement professionals moving into data analytics can’t practise on real corporate data – compliance rules, NDAs and GDPR stand in the way.</p></div>
+          <div><h3>Solution</h3><p>A Python generator that mirrors the data structure and business logic of SAP Ariba: POs, suppliers, invoices and delivery dates, validated with regex rules. It has a simple GUI and an .msi installer.</p></div>
+          <div><h3>Result</h3><p>Up to 50,000 rows in less than a minute – a 100% GDPR-safe Excel file, ready for Power BI, Python, SQL or Excel.</p></div>
+        </div>
+
+          <h2>Why it’s worth a look</h2>
           <ul>
-            <li>Realistic procurement data – POs, suppliers, users, companies and delivery windows that mimic SAP Ariba patterns</li>
-            <li>Business-driven logic – lead times, approval flows, delivery dates, spend categories and supplier behaviour</li>
-            <li>Regex-based validation of every generated field</li>
-            <li>Excel output with 2 sheets – Ariba (purchase orders) and Invoices; realistic invoices that are never dated in the future</li>
-            <li>Dynamic date range chosen in the GUI (up to 5 years back), 100 – 50,000 records</li>
-            <li>GDPR-safe – no personal data, test e-mails use the reserved @example.com domain</li>
-            <li>Reproducible script (seed 42), unit tests with pytest and a Dockerfile</li>
+            <li>Grew from a script into a real Windows app (.exe + .msi installer)</li>
+            <li>Anyone can use it – no Python needed</li>
+            <li>Tested with pytest, reproducible and containerised with Docker</li>
+            <li>It provides the test data for my Mobi project</li>
           </ul>
 
-          <h2>Executable &amp; MSI installer</h2>
-          <p>The project grew from a Python script into a deployable Windows application: a stand-alone .exe built with PyInstaller and an .msi installer created with WiX Toolset. Anyone – including non-technical users – can install and run it without Python. <a href="https://github.com/kamila-dudzinska/SAP-Ariba-Mock-Data-Generator-for-Procurement-Analytics/releases/tag/v1.1.0" target="_blank" rel="noopener">Download the installer (v1.1.0)</a>.</p>
-
-          <h2>Why Python instead of AI?</h2>
-          <ul>
-            <li>The script is faster – a mock dataset with 50,000 rows takes less than a minute.</li>
-            <li>It’s easy to change what I need – the number of rows, users, start date, delivery date and more.</li>
-            <li>I do my projects from A to Z – AI helped me with company and user names, the rest is my own work. I prefer to understand the logic, so it can be repeated in another environment.</li>
-          </ul>
-
+          <!-- Na dole: efekt końcowy + fragment kodu (obrazki w tej samej szerokości) -->
           <h2>Screenshots</h2>
-          <figure><img class="shot" src="../img/projects/sap-ariba/mock3.png" alt="Generated output" loading="lazy"><figcaption>Generated output</figcaption></figure>
-          <figure><img class="shot" src="../img/projects/sap-ariba/mock1.png" alt="Code fragment" loading="lazy"><figcaption>Code fragment</figcaption></figure>
-
-          <!-- Wnioski – przeniesione z README projektu -->
-          <div class="lessons">
-            <h3>Debugging &amp; lessons learned</h3>
-            <ul>
-            <li>The initial “Failed to load Python DLL” error was caused by PyInstaller’s onedir mode.</li>
-            <li>Switching to onefile resolved all dependency issues.</li>
-            <li>WiX Toolset requires a strict two-step build (candle → light) executed in the same directory as the .wxs file.</li>
-            <li>The final packaging pipeline is stable, reproducible and easy to maintain for future releases.</li>
-          </ul>
-          </div>
+          <figure><img class="shot" src="../img/projects/sap-ariba/gui.png" alt="The application – version 1.1" loading="lazy"><figcaption>The application – version 1.1</figcaption></figure>
+          <figure><img class="shot" src="../img/projects/sap-ariba/code.png" alt="Code – generating a realistic invoice date" loading="lazy"><figcaption>Code – generating a realistic invoice date</figcaption></figure>
 
         <div class="project-actions">
           <a class="btn btn-dark" href="https://github.com/kamila-dudzinska/SAP-Ariba-Mock-Data-Generator-for-Procurement-Analytics" target="_blank" rel="noopener">View code on GitHub</a>

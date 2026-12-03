@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="alternate" hreflang="en" href="https://kamila-dudzinska.github.io/projects/vilio.html">
+  <link rel="alternate" hreflang="pl" href="https://kamila-dudzinska.github.io/pl/projects/vilio.html">
 </head>
 <body>
 
@@ -21,6 +23,7 @@
         <li><a href="../index.html#about">About</a></li>
         <li><a href="../projects.html" aria-current="page">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li class="lang-switch"><span class="lang-on">EN</span> | <a href="../pl/projects/vilio.html" hreflang="pl" lang="pl">PL</a></li>
       </ul>
     </div>
   </nav>
@@ -46,48 +49,31 @@
             <li class="tag">DAX</li>
         </ul>
 
-        <!-- Podsumowanie: problem → rozwiązanie → efekt -->
-        <div class="summary">
-          <div><h3>Problem</h3><p>I wanted to reproduce a complete company analytics process (ETL) end to end – not just build a chart.</p></div>
-          <div><h3>Solution</h3><p>Kaggle Superstore sales data, anonymised and turned into my own fictional brand Vilio: cleaned in pandas, loaded into SQLite as a star schema, transformed in Power Query and visualised in Power BI with DAX measures.</p></div>
-          <div><h3>Result</h3><p>An interactive sales report with KPI cards, time intelligence, slicers and navigation – in a consistent visual style with my own logo.</p></div>
-        </div>
-
-        <!-- GIF ładuje się prosto z repozytorium projektu: podmiana pliku na GitHubie = nowy GIF na stronie -->
+        <!-- Obrazek główny -->
         <img class="shot" src="https://raw.githubusercontent.com/kamila-dudzinska/VIlio-Sales-Analytics-ETL-Process-and-Dashboard/main/images/overview.gif" alt="Vilio dashboard overview">
 
-          <h2>ETL process</h2>
-          <ol>
-            <li><strong>Data cleaning in Python/pandas</strong> – type conversion, filling gaps, removing duplicates, export to a clean CSV.</li>
-            <li><strong>Export to SQL</strong> – data loaded into SQLite with a load_to_sql() function.</li>
-            <li><strong>Data modelling</strong> – fact and dimension tables (SalesFact, DimRegion, DimCustomer, DimProduct) in a star schema.</li>
-            <li><strong>Power Query</strong> – further transformations: date formats, splitting columns, replacing values.</li>
-            <li><strong>Data model</strong> – one-to-many relationships, a calendar table for time intelligence and a separate table with all DAX measures (e.g. margin %, discounted orders %, new customers).</li>
-            <li><strong>Visuals &amp; UI/UX</strong> – KPI cards, line, bar and donut charts, slicers with a “clear filters” button, navigation icons and conditional formatting.</li>
-          </ol>
+        <!-- Krótki opis: co to za projekt -->
+        <p class="project-intro">Vilio is a sales report for a fictional online store with my own brand and logo. It shows the whole analytics process, end to end: from raw data to an interactive Power BI dashboard.</p>
 
-          <h2>Plans</h2>
+        <!-- Podsumowanie: problem biznesowy → rozwiązanie → efekt -->
+        <div class="summary">
+          <div><h3>Business problem</h3><p>A company needs more than a chart: raw sales data has to be cleaned, modelled and turned into a report that managers can actually use.</p></div>
+          <div><h3>Solution</h3><p>Kaggle Superstore data cleaned in Python (pandas), loaded into SQLite as a star schema, transformed in Power Query and visualised in Power BI with DAX measures.</p></div>
+          <div><h3>Result</h3><p>An interactive sales report with KPI cards, time intelligence, filters and page navigation – in one consistent visual style.</p></div>
+        </div>
+
+          <h2>Why it’s worth a look</h2>
           <ul>
-            <li>A “Summary” page with key KPIs and trends</li>
-            <li>Error handling (try/except) and logging in the cleaning script</li>
-            <li>Tooltips in Power BI for better interaction</li>
-            <li>Publishing the report in Power BI Service</li>
+            <li>The full ETL process in one project: Python → SQL → Power BI</li>
+            <li>A proper star schema with fact and dimension tables</li>
+            <li>Attention to UI details – colours, icons, a “clear filters” button</li>
+            <li>My own brand (name, logo, style) gives it a professional look</li>
           </ul>
 
+          <!-- Na dole: efekt końcowy + fragment kodu (obrazki w tej samej szerokości) -->
           <h2>Screenshots</h2>
-          <figure><img class="shot" src="../img/projects/vilio/star_schema.png" alt="Power BI – star schema" loading="lazy"><figcaption>Power BI – star schema</figcaption></figure>
-          <figure><img class="shot" src="../img/projects/vilio/table_normalization.png" alt="SQL – normalising the table into a star schema" loading="lazy"><figcaption>SQL – normalising the table into a star schema</figcaption></figure>
-
-          <!-- Wnioski – przeniesione z README projektu -->
-          <div class="lessons">
-            <h3>Lessons learned</h3>
-            <ul>
-            <li>Working on ETL in Python taught me how important error control and data validation are.</li>
-            <li>Modelling data in SQL showed me that well-designed relationships make analysis much faster.</li>
-            <li>Power BI needs attention to UI detail – even small elements (a colour, an icon, a slicer) change how the report is received.</li>
-            <li>Creating my own brand (logo, name, style) gives a project character and professionalism.</li>
-          </ul>
-          </div>
+          <figure><img class="shot" src="../img/projects/vilio/sales_dashboard.png" alt="Power BI – sales dashboard" loading="lazy"><figcaption>Power BI – sales dashboard</figcaption></figure>
+          <figure><img class="shot" src="../img/projects/vilio/dax_measure.png" alt="DAX – measure: new customers in the selected year" loading="lazy"><figcaption>DAX – measure: new customers in the selected year</figcaption></figure>
 
         <div class="project-actions">
           <a class="btn btn-dark" href="https://github.com/kamila-dudzinska/VIlio-Sales-Analytics-ETL-Process-and-Dashboard" target="_blank" rel="noopener">View code on GitHub</a>

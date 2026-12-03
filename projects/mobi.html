@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="alternate" hreflang="en" href="https://kamila-dudzinska.github.io/projects/mobi.html">
+  <link rel="alternate" hreflang="pl" href="https://kamila-dudzinska.github.io/pl/projects/mobi.html">
 </head>
 <body>
 
@@ -21,6 +23,7 @@
         <li><a href="../index.html#about">About</a></li>
         <li><a href="../projects.html" aria-current="page">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li class="lang-switch"><span class="lang-on">EN</span> | <a href="../pl/projects/mobi.html" hreflang="pl" lang="pl">PL</a></li>
       </ul>
     </div>
   </nav>
@@ -43,42 +46,34 @@
             <li class="tag">pandas</li>
             <li class="tag">Outlook</li>
             <li class="tag">reportlab</li>
+            <li class="tag">Frankfurter API</li>
         </ul>
 
-        <!-- Podsumowanie: problem → rozwiązanie → efekt -->
-        <div class="summary">
-          <div><h3>Problem</h3><p>Buyers often forget to post the goods receipt (GR) in SAP Ariba. Without it invoices can’t be paid, and chasing them one by one is repetitive work.</p></div>
-          <div><h3>Solution</h3><p>Mobi reads an SAP Ariba PO export, finds POs in status “ordered” with a delivery date older than 3 days and sends each requestor one e-mail with a table of all their POs.</p></div>
-          <div><h3>Result</h3><p>With one click it saves significant FTE effort and gives administrators a real-time overview of the GR process.</p></div>
-        </div>
-
+        <!-- Obrazek główny -->
         <img class="shot" src="../img/projects/mobi/report_admin.png" alt="Mobi – GR Missing Report">
 
-          <h2>How it works</h2>
-          <ol>
-            <li>Reads PO data from a CSV export (SAP Ariba mock data from my generator).</li>
-            <li>Finds POs in status “ordered” with a delivery date older than 3 days → GR missing.</li>
-            <li>Each requestor gets ONE e-mail with an HTML table of all their POs (PO, supplier, delivery date, amount + currency).</li>
-            <li>The administrator gets a PDF report with statistics.</li>
-            <li>Safe test mode (DRY_RUN = True) opens only 3 e-mail previews; real mode sends the reminders directly.</li>
-          </ol>
+        <!-- Krótki opis: co to za projekt -->
+        <p class="project-intro">Mobi is a Python automation for the Purchase-to-Pay process. It finds orders in SAP Ariba that are still waiting for a goods receipt (GR) and reminds buyers with one click.</p>
 
-          <h2>The report contains</h2>
+        <!-- Podsumowanie: problem biznesowy → rozwiązanie → efekt -->
+        <div class="summary">
+          <div><h3>Business problem</h3><p>Buyers often forget to post the goods receipt. Without it the invoice can’t be paid, and chasing every buyer one by one is slow, repetitive work.</p></div>
+          <div><h3>Solution</h3><p>Mobi reads an SAP Ariba PO export, finds orders delivered more than 3 days ago without a GR, skips small ones paid with Auto-GR (below 500 EUR) and sends each buyer one e-mail with a table of all their POs.</p></div>
+          <div><h3>Result</h3><p>One click saves significant FTE effort, and the administrator gets a PDF report with a real-time overview of the GR process.</p></div>
+        </div>
+
+          <h2>Why it’s worth a look</h2>
           <ul>
-            <li>KPIs: POs, requestors reminded, POs without GR, e-mails created</li>
-            <li>PO status – all statuses</li>
-            <li>GR missing – aging (days after delivery date)</li>
-            <li>GR missing – blocked value per currency</li>
-            <li>Top 5 requestors with the most POs without GR</li>
+            <li>Built on my own experience as an SAP Ariba Key User</li>
+            <li>One clear e-mail per buyer instead of dozens of reminders</li>
+            <li>Live ECB exchange rates, with fixed rates when offline</li>
+            <li>Easy to adapt to SAP MM or any other procurement system</li>
           </ul>
 
-          <h2>What’s next</h2>
-          <p>Connect to an exchange-rate API to convert the blocked value to EUR – to show not only late payment, but also the currency risk of overdue invoices (“loss” or “win” based on the current rate).</p>
-
+          <!-- Na dole: efekt końcowy + fragment kodu (obrazki w tej samej szerokości) -->
           <h2>Screenshots</h2>
-          <figure><img class="shot" src="../img/projects/mobi/admin_email.png" alt="E-mail to the administrator" loading="lazy"><figcaption>E-mail to the administrator</figcaption></figure>
-          <figure><img class="shot" src="../img/projects/mobi/mobi1.png" alt="Code – main" loading="lazy"><figcaption>Code – main</figcaption></figure>
-
+          <figure><img class="shot" src="../img/projects/mobi/email_buyer.png" alt="E-mail to the buyer – all POs in one table" loading="lazy"><figcaption>E-mail to the buyer – all POs in one table</figcaption></figure>
+          <figure><img class="shot" src="../img/projects/mobi/api.png" alt="Code – currency rates from the Frankfurter API" loading="lazy"><figcaption>Code – currency rates from the Frankfurter API</figcaption></figure>
 
         <div class="project-actions">
           <a class="btn btn-dark" href="https://github.com/kamila-dudzinska/Mobi---PTP" target="_blank" rel="noopener">View code on GitHub</a>
