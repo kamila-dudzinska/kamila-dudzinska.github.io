@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobi – automatyzacja GR Missing – Kamila Dudzińska</title>
+  <meta name="description" content="Przypomnienia do kupców o brakującym przyjęciu towaru (GR) jednym kliknięciem, z raportem statystyk dla administratora.">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="en" href="https://kamila-dudzinska.github.io/projects/mobi.html">
+  <link rel="alternate" hreflang="pl" href="https://kamila-dudzinska.github.io/pl/projects/mobi.html">
+</head>
+<body>
+
+  <!-- ===== Pasek nawigacji ===== -->
+  <nav class="nav">
+    <div class="container">
+      <a class="nav-brand" href="../index.html"><span class="diamond"></span><span class="full">Kamila Dudzińska</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">O mnie</a></li>
+        <li><a href="../projects.html" aria-current="page">Projekty</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+        <li class="lang-switch"><a href="../../projects/mobi.html" hreflang="en" lang="en">EN</a> | <span class="lang-on">PL</span></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <!-- Tytuł z błękitną linią po lewej -->
+      <div class="page-title">
+        <h1>Mobi – automatyzacja GR Missing</h1>
+        <p>Przypomnienia do kupców o brakującym przyjęciu towaru (GR) jednym kliknięciem, z raportem statystyk dla administratora.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container project-body">
+        <ul class="tags project-tags">
+            <li class="tag">Python</li>
+            <li class="tag">pandas</li>
+            <li class="tag">Outlook</li>
+            <li class="tag">reportlab</li>
+            <li class="tag">Frankfurter API</li>
+        </ul>
+
+        <!-- Podsumowanie: problem → rozwiązanie → efekt -->
+        <div class="summary">
+          <div><h3>Problem</h3><p>Kupcy często zapominają zaksięgować przyjęcie towaru (GR) w SAP Ariba. Bez niego faktury nie mogą zostać zapłacone, a przypominanie każdemu z osobna to powtarzalna praca.</p></div>
+          <div><h3>Rozwiązanie</h3><p>Mobi czyta eksport zamówień z SAP Ariba, szuka PO w statusie „ordered”, których data dostawy minęła ponad 3 dni temu, pomija małe PO płacone z Auto-GR i wysyła każdemu requestorowi jeden mail z tabelką wszystkich jego PO.</p></div>
+          <div><h3>Efekt</h3><p>Jednym kliknięciem oszczędza sporo FTE, a administrator od razu widzi realny stan procesu GR.</p></div>
+        </div>
+
+        <!-- Obrazek główny: górna część aktualnego raportu PDF (report.pdf z repozytorium) -->
+        <img class="shot" src="../../img/projects/mobi/report_admin.png" alt="Mobi – raport GR Missing">
+
+          <h2>Jak działa program</h2>
+          <ol>
+            <li>Czyta dane o zamówieniach z eksportu CSV (dane mockowe SAP Ariba z mojego generatora).</li>
+            <li>Wyszukuje PO w statusie „ordered” (zamówione), których data dostawy minęła ponad 3 dni temu → brak GR.</li>
+            <li>Pomija PO poniżej 500 EUR – płacą się z Auto-GR, bez ręcznego przyjęcia.</li>
+            <li>Korzysta z aktualnych kursów EBC z API Frankfurter; bez internetu używa kursów stałych.</li>
+            <li>Każdy requestor dostaje JEDEN mail z tabelką wszystkich swoich PO (numer PO, dostawca, data dostawy, kwota + waluta).</li>
+            <li>Administrator dostaje raport PDF ze statystykami.</li>
+            <li>Bezpieczny tryb testowy (DRY_RUN = True) otwiera tylko 3 podglądy maili; tryb właściwy wysyła przypomnienia od razu.</li>
+          </ol>
+
+          <h2>Raport zawiera</h2>
+          <ul>
+            <li>KPI: liczba PO, przypomniani requestorzy, PO bez GR, utworzone maile</li>
+            <li>Status PO – wszystkie statusy</li>
+            <li>Brak GR – wiek zaległości (dni od daty dostawy)</li>
+            <li>Brak GR – zablokowana wartość w podziale na waluty</li>
+            <li>5 requestorów z największą liczbą PO bez GR</li>
+          </ul>
+
+          <h2>Nowości</h2>
+          <ul>
+            <li><strong>Próg Auto-GR (500 EUR)</strong> – PO poniżej progu są pomijane, bo płacą się bez ręcznego GR.</li>
+            <li><strong>Aktualne kursy walut</strong> z API Frankfurter (EBC), a bez internetu kursy stałe.</li>
+          </ul>
+
+          <h2>Zrzuty ekranu</h2>
+          <figure><img class="shot" src="../../img/projects/mobi/email_buyer.png" alt="Mail do kupca – wszystkie PO w jednej tabelce" loading="lazy"><figcaption>Mail do kupca – wszystkie PO w jednej tabelce</figcaption></figure>
+          <figure><img class="shot shot-narrow" src="../../img/projects/mobi/report_full.png" alt="Pełny raport PDF dla administratora" loading="lazy"><figcaption>Pełny raport PDF dla administratora</figcaption></figure>
+          <figure><img class="shot" src="../../img/projects/mobi/admin_email.png" alt="Mail do administratora" loading="lazy"><figcaption>Mail do administratora</figcaption></figure>
+          <figure><img class="shot" src="../../img/projects/mobi/api.png" alt="Kod – kursy walut z API Frankfurter" loading="lazy"><figcaption>Kod – kursy walut z API Frankfurter</figcaption></figure>
+
+
+        <div class="project-actions">
+          <a class="btn btn-dark" href="https://github.com/kamila-dudzinska/Mobi---PTP" target="_blank" rel="noopener">Zobacz kod na GitHubie</a>
+          <a class="btn btn-ghost" href="../projects.html">← Wróć do projektów</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ===== Stopka / kontakt ===== -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="contact-wrap">
+      <h2>Kontakt</h2>
+      <ul class="contact-links">
+        <li><a href="mailto:kamila.dudzinska@onet.pl">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          kamila.dudzinska@onet.pl</a></li>
+        <li><a href="https://www.linkedin.com/in/kamila-dudzi%C5%84ska-856bb31b8/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn</a></li>
+        <li><a href="https://github.com/kamila-dudzinska" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.4-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.6 5.1 2 5.1 2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.6c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V23"/></svg>
+          GitHub</a></li>
+      </ul>
+      </div>
+      <p class="copyright">© 2026 Kamila Dudzińska</p>
+    </div>
+  </footer>
+
+</body>
+</html>

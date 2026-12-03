@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vilio – analityka sprzedaży: ETL i dashboard – Kamila Dudzińska</title>
+  <meta name="description" content="Pełny proces analityczny – od czyszczenia danych w Pythonie, przez model gwiazdy w SQL, po dashboard w Power BI.">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="en" href="https://kamila-dudzinska.github.io/projects/vilio.html">
+  <link rel="alternate" hreflang="pl" href="https://kamila-dudzinska.github.io/pl/projects/vilio.html">
+</head>
+<body>
+
+  <!-- ===== Pasek nawigacji ===== -->
+  <nav class="nav">
+    <div class="container">
+      <a class="nav-brand" href="../index.html"><span class="diamond"></span><span class="full">Kamila Dudzińska</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">O mnie</a></li>
+        <li><a href="../projects.html" aria-current="page">Projekty</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+        <li class="lang-switch"><a href="../../projects/vilio.html" hreflang="en" lang="en">EN</a> | <span class="lang-on">PL</span></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <!-- Tytuł z błękitną linią po lewej -->
+      <div class="page-title">
+        <h1>Vilio – analityka sprzedaży: ETL i dashboard</h1>
+        <p>Pełny proces analityczny – od czyszczenia danych w Pythonie, przez model gwiazdy w SQL, po dashboard w Power BI.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container project-body">
+        <ul class="tags project-tags">
+            <li class="tag">Python</li>
+            <li class="tag">SQL</li>
+            <li class="tag">Power Query</li>
+            <li class="tag">Power BI</li>
+            <li class="tag">DAX</li>
+        </ul>
+
+        <!-- Podsumowanie: problem → rozwiązanie → efekt -->
+        <div class="summary">
+          <div><h3>Problem</h3><p>Chciałam odwzorować pełny proces analityczny w firmie (ETL) od początku do końca – a nie tylko zrobić wykres.</p></div>
+          <div><h3>Rozwiązanie</h3><p>Dane sprzedażowe Superstore z Kaggle, zanonimizowane i przekształcone w moją fikcyjną markę Vilio: oczyszczone w pandas, załadowane do SQLite jako model gwiazdy, przekształcone w Power Query i zwizualizowane w Power BI z miarami DAX.</p></div>
+          <div><h3>Efekt</h3><p>Interaktywny raport sprzedaży z kartami KPI, analizą w czasie, fragmentatorami i nawigacją – w spójnym stylu wizualnym z moim własnym logo.</p></div>
+        </div>
+
+        <!-- GIF ładuje się prosto z repozytorium projektu: podmiana pliku na GitHubie = nowy GIF na stronie -->
+        <img class="shot" src="https://raw.githubusercontent.com/kamila-dudzinska/VIlio-Sales-Analytics-ETL-Process-and-Dashboard/main/images/overview.gif" alt="Dashboard Vilio – przegląd">
+
+          <h2>Proces ETL</h2>
+          <ol>
+            <li><strong>Czyszczenie danych w Python/pandas</strong> – konwersja typów, uzupełnienie braków, usunięcie duplikatów, eksport do czystego pliku CSV.</li>
+            <li><strong>Eksport do SQL</strong> – dane załadowane do SQLite funkcją load_to_sql().</li>
+            <li><strong>Modelowanie danych</strong> – tabele faktów i wymiarów (SalesFact, DimRegion, DimCustomer, DimProduct) w schemacie gwiazdy.</li>
+            <li><strong>Power Query</strong> – dalsze transformacje: formaty dat, rozdzielanie kolumn, zamiana wartości.</li>
+            <li><strong>Model danych</strong> – relacje jeden do wielu, tabela Kalendarz do analizy w czasie i osobna tabela ze wszystkimi miarami DAX (np. marża %, % zamówień z rabatem, nowi klienci).</li>
+            <li><strong>Wizualizacje i UI/UX</strong> – karty KPI, wykresy liniowe, słupkowe i pierścieniowe, fragmentatory z przyciskiem „Wyczyść filtry”, ikony nawigacji i formatowanie warunkowe.</li>
+          </ol>
+
+          <h2>Plany rozbudowy</h2>
+          <ul>
+            <li>Strona „Podsumowanie” z kluczowymi KPI i trendami</li>
+            <li>Obsługa błędów (try/except) i logowanie w skrypcie czyszczącym</li>
+            <li>Tooltipy w Power BI dla lepszej interakcji</li>
+            <li>Publikacja raportu w Power BI Service</li>
+          </ul>
+
+          <h2>Zrzuty ekranu</h2>
+          <figure><img class="shot" src="../../img/projects/vilio/star_schema.png" alt="Power BI – model gwiazdy" loading="lazy"><figcaption>Power BI – model gwiazdy</figcaption></figure>
+          <figure><img class="shot" src="../../img/projects/vilio/table_normalization.png" alt="SQL – normalizacja tabeli do modelu gwiazdy" loading="lazy"><figcaption>SQL – normalizacja tabeli do modelu gwiazdy</figcaption></figure>
+
+          <!-- Wnioski – przeniesione z README projektu -->
+          <div class="lessons">
+            <h3>Wnioski</h3>
+            <ul>
+            <li>Praca z ETL w Pythonie nauczyła mnie, jak ważna jest kontrola błędów i walidacja danych.</li>
+            <li>Modelowanie danych w SQL pokazało, że dobrze zaprojektowane relacje znacząco przyspieszają analizę.</li>
+            <li>Power BI wymaga dbałości o szczegóły w UI – nawet drobne elementy (kolor, ikonka, fragmentator) wpływają na odbiór raportu.</li>
+            <li>Tworzenie własnej marki (logo, nazwa, styl) nadaje projektowi charakter i profesjonalizm.</li>
+          </ul>
+          </div>
+
+        <div class="project-actions">
+          <a class="btn btn-dark" href="https://github.com/kamila-dudzinska/VIlio-Sales-Analytics-ETL-Process-and-Dashboard" target="_blank" rel="noopener">Zobacz kod na GitHubie</a>
+          <a class="btn btn-ghost" href="../projects.html">← Wróć do projektów</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ===== Stopka / kontakt ===== -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="contact-wrap">
+      <h2>Kontakt</h2>
+      <ul class="contact-links">
+        <li><a href="mailto:kamila.dudzinska@onet.pl">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          kamila.dudzinska@onet.pl</a></li>
+        <li><a href="https://www.linkedin.com/in/kamila-dudzi%C5%84ska-856bb31b8/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn</a></li>
+        <li><a href="https://github.com/kamila-dudzinska" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.4-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.6 5.1 2 5.1 2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.6c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V23"/></svg>
+          GitHub</a></li>
+      </ul>
+      </div>
+      <p class="copyright">© 2026 Kamila Dudzińska</p>
+    </div>
+  </footer>
+
+</body>
+</html>

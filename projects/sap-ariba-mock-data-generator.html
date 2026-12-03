@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="alternate" hreflang="en" href="https://kamila-dudzinska.github.io/projects/sap-ariba-mock-data-generator.html">
+  <link rel="alternate" hreflang="pl" href="https://kamila-dudzinska.github.io/pl/projects/sap-ariba-mock-data-generator.html">
 </head>
 <body>
 
@@ -21,6 +23,7 @@
         <li><a href="../index.html#about">About</a></li>
         <li><a href="../projects.html" aria-current="page">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li class="lang-switch"><span class="lang-on">EN</span> | <a href="../pl/projects/sap-ariba-mock-data-generator.html" hreflang="pl" lang="pl">PL</a></li>
       </ul>
     </div>
   </nav>
@@ -65,10 +68,26 @@
             <li>Dynamic date range chosen in the GUI (up to 5 years back), 100 – 50,000 records</li>
             <li>GDPR-safe – no personal data, test e-mails use the reserved @example.com domain</li>
             <li>Reproducible script (seed 42), unit tests with pytest and a Dockerfile</li>
+            <li>Documentation in a Jupyter Notebook – regex rules, PO status workflow, business logic and edge cases</li>
           </ul>
 
           <h2>Executable &amp; MSI installer</h2>
           <p>The project grew from a Python script into a deployable Windows application: a stand-alone .exe built with PyInstaller and an .msi installer created with WiX Toolset. Anyone – including non-technical users – can install and run it without Python. <a href="https://github.com/kamila-dudzinska/SAP-Ariba-Mock-Data-Generator-for-Procurement-Analytics/releases/tag/v1.1.0" target="_blank" rel="noopener">Download the installer (v1.1.0)</a>.</p>
+
+          <h2>Version history: v1.0 → v1.1</h2>
+          <p>After a few months I came back to this project with fresh eyes. v1.0 focused on functionality, v1.1 on usability and design.</p>
+          <div class="compare-wrap">
+            <table class="compare">
+              <thead><tr><th></th><th>v1.0</th><th>v1.1</th></tr></thead>
+              <tbody>
+                <tr><th>Number of records</th><td>slider only</td><td>type the number or use the slider</td></tr>
+                <tr><th>Company Codes</th><td>one long list</td><td>4 compact columns</td></tr>
+                <tr><th>Look</th><td>default tkinter</td><td>dark green theme, consistent with Mobi (navy) and Invio (plum)</td></tr>
+                <tr><th>Output</th><td>CSV, 12 columns</td><td>Excel: Ariba + Invoices</td></tr>
+                <tr><th>Dates</th><td>fixed January – May 2026</td><td>chosen by the user, up to 5 years back</td></tr>
+              </tbody>
+            </table>
+          </div>
 
           <h2>Why Python instead of AI?</h2>
           <ul>

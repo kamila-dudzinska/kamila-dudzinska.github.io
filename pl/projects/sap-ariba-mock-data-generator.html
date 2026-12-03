@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generator danych mockowych SAP Ariba – Kamila Dudzińska</title>
+  <meta name="description" content="Realistyczne, bezpieczne pod kątem RODO dane zamówień w standardzie SAP Ariba – do ćwiczenia analityki zakupowej.">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="alternate" hreflang="en" href="https://kamila-dudzinska.github.io/projects/sap-ariba-mock-data-generator.html">
+  <link rel="alternate" hreflang="pl" href="https://kamila-dudzinska.github.io/pl/projects/sap-ariba-mock-data-generator.html">
+</head>
+<body>
+
+  <!-- ===== Pasek nawigacji ===== -->
+  <nav class="nav">
+    <div class="container">
+      <a class="nav-brand" href="../index.html"><span class="diamond"></span><span class="full">Kamila Dudzińska</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">O mnie</a></li>
+        <li><a href="../projects.html" aria-current="page">Projekty</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+        <li class="lang-switch"><a href="../../projects/sap-ariba-mock-data-generator.html" hreflang="en" lang="en">EN</a> | <span class="lang-on">PL</span></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <!-- Tytuł z błękitną linią po lewej -->
+      <div class="page-title">
+        <h1>Generator danych mockowych SAP Ariba</h1>
+        <p>Realistyczne, bezpieczne pod kątem RODO dane zamówień w standardzie SAP Ariba – do ćwiczenia analityki zakupowej.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container project-body">
+        <ul class="tags project-tags">
+            <li class="tag">Python</li>
+            <li class="tag">pandas</li>
+            <li class="tag">tkinter</li>
+            <li class="tag">pytest</li>
+            <li class="tag">Docker</li>
+        </ul>
+
+        <!-- Podsumowanie: problem → rozwiązanie → efekt -->
+        <div class="summary">
+          <div><h3>Problem</h3><p>Specjaliści zakupów, którzy przechodzą do analizy danych, nie mogą ćwiczyć na prawdziwych danych firmowych – na przeszkodzie stoją zasady compliance, umowy NDA i RODO.</p></div>
+          <div><h3>Rozwiązanie</h3><p>Narzędzie w Pythonie, które generuje syntetyczne dane zamówień produkcyjnej jakości, odwzorowujące strukturę danych i logikę biznesową SAP Ariba – z interfejsem graficznym, plikiem .exe i instalatorem .msi.</p></div>
+          <div><h3>Efekt</h3><p>Do 50 000 wierszy w niecałą minutę: w 100% zgodne z przepisami, realistyczne środowisko testowe gotowe do Power BI, Pythona, SQL lub Excela.</p></div>
+        </div>
+
+        <!-- GIF ładuje się prosto z repozytorium projektu: podmiana pliku na GitHubie = nowy GIF na stronie -->
+        <img class="shot" src="https://raw.githubusercontent.com/kamila-dudzinska/SAP-Ariba-Mock-Data-Generator-for-Procurement-Analytics/main/images/gui_g.gif" alt="Interfejs generatora w działaniu">
+
+          <h2>Najważniejsze funkcje</h2>
+          <ul>
+            <li>Realistyczne dane zakupowe – zamówienia, dostawcy, użytkownicy, firmy i terminy dostaw jak w SAP Ariba</li>
+            <li>Logika biznesowa – czasy realizacji, ścieżki akceptacji, daty dostaw, kategorie wydatków i zachowanie dostawców</li>
+            <li>Walidacja każdego wygenerowanego pola regułami regex</li>
+            <li>Plik Excel z 2 arkuszami – Ariba (zamówienia) i Invoices (faktury); realistyczne faktury, nigdy z datą z przyszłości</li>
+            <li>Zakres dat wybierany w interfejsie (do 5 lat wstecz), od 100 do 50 000 rekordów</li>
+            <li>Bezpieczne pod kątem RODO – bez danych osobowych, testowe maile w zarezerwowanej domenie @example.com</li>
+            <li>Powtarzalne wyniki skryptu (seed 42), testy jednostkowe w pytest i Dockerfile</li>
+            <li>Dokumentacja w Jupyter Notebook – reguły regex, cykl statusów PO, logika biznesowa i przypadki brzegowe</li>
+          </ul>
+
+          <h2>Plik .exe i instalator MSI</h2>
+          <p>Projekt urósł ze skryptu w Pythonie do aplikacji na Windows: samodzielny plik .exe zbudowany w PyInstaller i instalator .msi stworzony w WiX Toolset. Każdy – także osoba nietechniczna – może go zainstalować i uruchomić bez Pythona. <a href="https://github.com/kamila-dudzinska/SAP-Ariba-Mock-Data-Generator-for-Procurement-Analytics/releases/tag/v1.1.0" target="_blank" rel="noopener">Pobierz instalator (v1.1.0)</a>.</p>
+
+          <h2>Historia wersji: v1.0 → v1.1</h2>
+          <p>Po kilku miesiącach wróciłam do projektu ze świeżym spojrzeniem. v1.0 skupiała się na funkcjonalności, v1.1 na wygodzie użycia i wyglądzie.</p>
+          <div class="compare-wrap">
+            <table class="compare">
+              <thead><tr><th></th><th>v1.0</th><th>v1.1</th></tr></thead>
+              <tbody>
+                <tr><th>Liczba rekordów</th><td>tylko suwak</td><td>wpisanie liczby lub suwak</td></tr>
+                <tr><th>Company Codes</th><td>jedna długa lista</td><td>4 zwarte kolumny</td></tr>
+                <tr><th>Wygląd</th><td>domyślny tkinter</td><td>ciemnozielony motyw, spójny z Mobi (granat) i Invio (śliwka)</td></tr>
+                <tr><th>Wynik</th><td>CSV, 12 kolumn</td><td>Excel: Ariba + Invoices</td></tr>
+                <tr><th>Daty</th><td>stałe: styczeń – maj 2026</td><td>wybierane przez użytkownika, do 5 lat wstecz</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Dlaczego Python, a nie AI?</h2>
+          <ul>
+            <li>Skrypt jest szybszy – zestaw danych z 50 000 wierszy powstaje w niecałą minutę.</li>
+            <li>Łatwo zmienić to, czego potrzebuję – liczbę wierszy, użytkowników, datę początkową, datę dostawy i więcej.</li>
+            <li>Swoje projekty robię od A do Z – AI pomogło mi tylko z nazwami firm i użytkowników, reszta to moja praca. Wolę rozumieć logikę, żeby móc ją powtórzyć w innym środowisku.</li>
+          </ul>
+
+          <h2>Zrzuty ekranu</h2>
+          <figure><img class="shot" src="../../img/projects/sap-ariba/mock3.png" alt="Wygenerowane dane" loading="lazy"><figcaption>Wygenerowane dane</figcaption></figure>
+          <figure><img class="shot" src="../../img/projects/sap-ariba/mock1.png" alt="Fragment kodu" loading="lazy"><figcaption>Fragment kodu</figcaption></figure>
+
+          <!-- Wnioski – przeniesione z README projektu -->
+          <div class="lessons">
+            <h3>Debugowanie i wnioski</h3>
+            <ul>
+            <li>Początkowy błąd „Failed to load Python DLL” powodował tryb onedir w PyInstaller.</li>
+            <li>Przejście na tryb onefile rozwiązało wszystkie problemy z zależnościami.</li>
+            <li>WiX Toolset wymaga ścisłego, dwuetapowego budowania (candle → light) w tym samym katalogu co plik .wxs.</li>
+            <li>Końcowy proces pakowania jest stabilny, powtarzalny i łatwy w utrzymaniu przy kolejnych wersjach.</li>
+          </ul>
+          </div>
+
+        <div class="project-actions">
+          <a class="btn btn-dark" href="https://github.com/kamila-dudzinska/SAP-Ariba-Mock-Data-Generator-for-Procurement-Analytics" target="_blank" rel="noopener">Zobacz kod na GitHubie</a>
+          <a class="btn btn-ghost" href="../projects.html">← Wróć do projektów</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ===== Stopka / kontakt ===== -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="contact-wrap">
+      <h2>Kontakt</h2>
+      <ul class="contact-links">
+        <li><a href="mailto:kamila.dudzinska@onet.pl">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          kamila.dudzinska@onet.pl</a></li>
+        <li><a href="https://www.linkedin.com/in/kamila-dudzi%C5%84ska-856bb31b8/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn</a></li>
+        <li><a href="https://github.com/kamila-dudzinska" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.4-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.6 5.1 2 5.1 2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.6c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V23"/></svg>
+          GitHub</a></li>
+      </ul>
+      </div>
+      <p class="copyright">© 2026 Kamila Dudzińska</p>
+    </div>
+  </footer>
+
+</body>
+</html>
