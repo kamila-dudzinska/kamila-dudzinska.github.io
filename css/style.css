@@ -682,3 +682,11 @@ main h2::after { width: 120%; margin-left: -10%; }
 /* Strony projektów: wszystkie obrazki w tej samej szerokości */
 .project-body .shot { width: 100%; height: auto; }
 .project-intro { font-size: 1.1rem; margin: 0 0 32px; }
+
+/* Baner: zdjęcie i napisy bliżej środka, z większym odstępem między nimi (wg zaznaczenia Kamili) */
+@media (min-width: 761px) {
+  .hero-inner { padding-left: 7.5%; gap: clamp(40px, 10vw, 140px); }
+}
+
+/* Kafelki projektów: obrazek o 10% wyższy (220px → 242px) */
+.project-card img { height: 242px; }
