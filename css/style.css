@@ -693,5 +693,5 @@ main h2::after { width: 120%; margin-left: -10%; }
 
 /* Baner: odstęp zdjęcie–napisy mniejszy o 30%, całość o 25% bliżej lewej */
 @media (min-width: 761px) {
-  .hero-inner { padding-left: 5%; gap: clamp(25px, 6.3vw, 88px); }
+  .hero-inner { padding-left: 2.5%; gap: clamp(25px, 6.3vw, 88px); }
 }
