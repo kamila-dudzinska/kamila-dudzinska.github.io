@@ -679,20 +679,6 @@ main h2::after { width: 120%; margin-left: -10%; }
   .nav-links .lang-switch { padding-left: 12px; }
 }
 
-/* Pełny raport PDF – pionowa strona A4, więc węższa niż zwykłe zrzuty */
-.shot-narrow { max-width: 620px; width: 100%; }
-
-/* Tabelka porównania wersji (v1.0 → v1.1) */
-.compare-wrap { overflow-x: auto; margin: 0 0 24px; }
-.compare {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  font-size: 0.95rem;
-}
-.compare th, .compare td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-.compare thead th { border-bottom: 2px solid var(--line); font-family: "Montserrat", sans-serif; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.85rem; }
-.compare tbody th { font-weight: 700; white-space: nowrap; }
-.compare tr:last-child th, .compare tr:last-child td { border-bottom: none; }
+/* Strony projektów: wszystkie obrazki w tej samej szerokości */
+.project-body .shot { width: 100%; height: auto; }
+.project-intro { font-size: 1.1rem; margin: 0 0 32px; }

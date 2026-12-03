@@ -49,57 +49,31 @@
             <li class="tag">Frankfurter API</li>
         </ul>
 
-        <!-- Podsumowanie: problem → rozwiązanie → efekt -->
-        <div class="summary">
-          <div><h3>Problem</h3><p>Różnice cenowe między zamówieniem (PO) a fakturą blokują płatności. Ręczne sprawdzanie setek pozycji i wysyłanie follow-upów do kupców zabiera mnóstwo czasu.</p></div>
-          <div><h3>Rozwiązanie</h3><p>Invio łączy dane zamówień z SAP Ariba z danymi faktur, szuka przyjętych PO z fakturą wstrzymaną, przelicza kwoty na EUR po aktualnych kursach EBC i wysyła każdemu requestorowi jeden mail ze wszystkimi jego PO poza tolerancją.</p></div>
-          <div><h3>Efekt</h3><p>Na danych testowych: 2 500 PO → 223 przyjęte PO z fakturą wstrzymaną → 172 różnice cenowe powyżej tolerancji → tylko 20 maili, po jednym na requestora. Do tego raport PDF ze statystykami dla administratora.</p></div>
-        </div>
-
-        <!-- Obrazek główny: górna część aktualnego raportu PDF (output/Statistics.pdf z repozytorium) -->
+        <!-- Obrazek główny -->
         <img class="shot" src="../../img/projects/invio/report_invio.png" alt="Invio – raport Price Mismatch">
 
-          <h2>Jak działa program</h2>
-          <ol>
-            <li>Łączy tabelę zamówień (Ariba) z tabelą faktur po numerze PO.</li>
-            <li>Szuka zamówień ze statusem „received” (przyjęte) w Aribie i „hold” (wstrzymana) w tabeli faktur.</li>
-            <li>Przelicza wszystkie kwoty na EUR po aktualnych kursach EBC z API Frankfurter. Bez internetu używa kursów stałych.</li>
-            <li>Liczy różnicę kwot netto – w EUR i jako % kwoty zamówienia.</li>
-            <li>Jeżeli różnica jest większa niż 200 EUR lub 5% wartości zamówienia, PO trafia na listę requestora. Każdy requestor dostaje JEDEN mail z tabelką wszystkich swoich PO (numer PO, obie kwoty, różnica w EUR i w %).</li>
-            <li>Administrator dostaje raport PDF ze statystykami.</li>
-            <li>Bezpieczny tryb testowy: DRY_RUN = True otwiera tylko 1 podgląd maila – nic nie zostaje wysłane.</li>
-          </ol>
+        <!-- Krótki opis: co to za projekt -->
+        <p class="project-intro">Invio to narzędzie w Pythonie dla działu Accounts Payable. Porównuje zamówienia z SAP Ariba z fakturami, znajduje różnice cenowe i automatycznie prosi właściwe osoby o ich wyjaśnienie.</p>
 
-          <h2>Raport zawiera</h2>
+        <!-- Podsumowanie: problem biznesowy → rozwiązanie → efekt -->
+        <div class="summary">
+          <div><h3>Problem biznesowy</h3><p>Gdy kwota faktury różni się od zamówienia, faktura zostaje wstrzymana, a dostawca czeka na płatność. Ręczne sprawdzanie setek pozycji i przypominanie kupcom zajmuje godziny.</p></div>
+          <div><h3>Rozwiązanie</h3><p>Invio łączy zamówienia z wstrzymanymi fakturami, przelicza kwoty na EUR po aktualnych kursach EBC i oznacza każdą różnicę powyżej 200 EUR lub 5%. Każdy requestor dostaje jeden mail ze wszystkimi swoimi PO do wyjaśnienia.</p></div>
+          <div><h3>Efekt</h3><p>Na danych testowych: 2 500 PO → 172 różnice cenowe → tylko 20 maili, do tego raport PDF ze statystykami dla administratora.</p></div>
+        </div>
+
+          <h2>Dlaczego warto zobaczyć</h2>
           <ul>
-            <li>KPI: PO z fakturą, przyjęte PO z fakturą wstrzymaną, PO poza tolerancją, utworzone maile</li>
-            <li>Status faktur – wszystkie statusy</li>
-            <li>Price mismatch – kierunek (faktura powyżej / poniżej PO) i wielkość różnicy (%)</li>
-            <li>Różnica netto do wyjaśnienia – w podziale na waluty (w EUR)</li>
-            <li>5 requestorów z największą liczbą różnic cenowych</li>
+            <li>Rozwiązuje realny, codzienny problem zespołów AP</li>
+            <li>Mniej zaległych faktur i mniejsze ryzyko kłopotów z dostawcami</li>
+            <li>Jedno kliknięcie zamiast godzin ręcznego sprawdzania i przypominania</li>
+            <li>Bezpieczny tryb testowy – nic nie zostaje wysłane, dopóki nie zdecydujesz</li>
           </ul>
 
-          <h2>Nowości</h2>
-          <ul>
-            <li><strong>Jeden mail na requestora</strong> – wszystkie PO do wyjaśnienia w jednej tabelce HTML (172 maile → 20), tak samo jak w projekcie Mobi.</li>
-            <li><strong>Aktualne kursy walut</strong> z API Frankfurter (EBC), a bez internetu kursy stałe.</li>
-            <li><strong>Granica absolutna w EUR</strong> – różnica powyżej 200 EUR (lub 5% wartości PO) wymaga wyjaśnienia, niezależnie od waluty zamówienia.</li>
-            <li>Raport PDF korzysta z czcionki Calibri, dzięki czemu polskie znaki (ł, ń, ś…) wyświetlają się poprawnie.</li>
-            <li>Dane testowe mają adresy @example.com (domena zarezerwowana do testów), więc żaden mail nie trafi do prawdziwej osoby.</li>
-          </ul>
-
-          <h2>Zalety projektu</h2>
-          <ul>
-            <li>Odpowiada na realny problem operacyjny, w którym trzeba ciągle sprawdzać pozycje i wysyłać follow-upy</li>
-            <li>Pomaga ograniczyć zaległe faktury, a co za tym idzie – ryzyko kłopotów z dostawcami i utraty wizerunku</li>
-            <li>Napisany pod typowe środowisko korporacyjne z zalogowanym Outlookiem</li>
-            <li>Dedykowany SAP Ariba, ale łatwo go dopasować do raportów z dowolnej innej platformy</li>
-          </ul>
-
+          <!-- Na dole: efekt końcowy + fragment kodu (obrazki w tej samej szerokości) -->
           <h2>Zrzuty ekranu</h2>
-          <figure><img class="shot shot-narrow" src="../../img/projects/invio/report_full.png" alt="Pełny raport PDF dla administratora" loading="lazy"><figcaption>Pełny raport PDF dla administratora</figcaption></figure>
+          <figure><img class="shot" src="../../img/projects/invio/admin_email.png" alt="Mail do administratora z raportem PDF" loading="lazy"><figcaption>Mail do administratora z raportem PDF</figcaption></figure>
           <figure><img class="shot" src="../../img/projects/invio/invio_main.png" alt="Kod – ładowanie, czyszczenie i łączenie danych" loading="lazy"><figcaption>Kod – ładowanie, czyszczenie i łączenie danych</figcaption></figure>
-
 
         <div class="project-actions">
           <a class="btn btn-dark" href="https://github.com/kamila-dudzinska/Invio" target="_blank" rel="noopener">Zobacz kod na GitHubie</a>

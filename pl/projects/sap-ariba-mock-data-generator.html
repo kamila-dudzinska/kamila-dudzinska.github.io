@@ -49,67 +49,31 @@
             <li class="tag">Docker</li>
         </ul>
 
-        <!-- Podsumowanie: problem → rozwiązanie → efekt -->
-        <div class="summary">
-          <div><h3>Problem</h3><p>Specjaliści zakupów, którzy przechodzą do analizy danych, nie mogą ćwiczyć na prawdziwych danych firmowych – na przeszkodzie stoją zasady compliance, umowy NDA i RODO.</p></div>
-          <div><h3>Rozwiązanie</h3><p>Narzędzie w Pythonie, które generuje syntetyczne dane zamówień produkcyjnej jakości, odwzorowujące strukturę danych i logikę biznesową SAP Ariba – z interfejsem graficznym, plikiem .exe i instalatorem .msi.</p></div>
-          <div><h3>Efekt</h3><p>Do 50 000 wierszy w niecałą minutę: w 100% zgodne z przepisami, realistyczne środowisko testowe gotowe do Power BI, Pythona, SQL lub Excela.</p></div>
-        </div>
-
-        <!-- GIF ładuje się prosto z repozytorium projektu: podmiana pliku na GitHubie = nowy GIF na stronie -->
+        <!-- Obrazek główny -->
         <img class="shot" src="https://raw.githubusercontent.com/kamila-dudzinska/SAP-Ariba-Mock-Data-Generator-for-Procurement-Analytics/main/images/gui_g.gif" alt="Interfejs generatora w działaniu">
 
-          <h2>Najważniejsze funkcje</h2>
+        <!-- Krótki opis: co to za projekt -->
+        <p class="project-intro">Mój projekt flagowy: aplikacja na Windows, która tworzy realistyczne dane zamówień w formacie SAP Ariba – żeby każdy mógł ćwiczyć analitykę zakupową bez prawdziwych danych firmowych.</p>
+
+        <!-- Podsumowanie: problem biznesowy → rozwiązanie → efekt -->
+        <div class="summary">
+          <div><h3>Problem biznesowy</h3><p>Specjaliści zakupów, którzy przechodzą do analizy danych, nie mogą ćwiczyć na prawdziwych danych firmowych – na przeszkodzie stoją zasady compliance, umowy NDA i RODO.</p></div>
+          <div><h3>Rozwiązanie</h3><p>Generator w Pythonie, który odwzorowuje strukturę danych i logikę biznesową SAP Ariba: zamówienia, dostawców, faktury i daty dostaw, sprawdzane regułami regex. Ma prosty interfejs i instalator .msi.</p></div>
+          <div><h3>Efekt</h3><p>Do 50 000 wierszy w niecałą minutę – w pełni bezpieczny pod kątem RODO plik Excel, gotowy do Power BI, Pythona, SQL lub Excela.</p></div>
+        </div>
+
+          <h2>Dlaczego warto zobaczyć</h2>
           <ul>
-            <li>Realistyczne dane zakupowe – zamówienia, dostawcy, użytkownicy, firmy i terminy dostaw jak w SAP Ariba</li>
-            <li>Logika biznesowa – czasy realizacji, ścieżki akceptacji, daty dostaw, kategorie wydatków i zachowanie dostawców</li>
-            <li>Walidacja każdego wygenerowanego pola regułami regex</li>
-            <li>Plik Excel z 2 arkuszami – Ariba (zamówienia) i Invoices (faktury); realistyczne faktury, nigdy z datą z przyszłości</li>
-            <li>Zakres dat wybierany w interfejsie (do 5 lat wstecz), od 100 do 50 000 rekordów</li>
-            <li>Bezpieczne pod kątem RODO – bez danych osobowych, testowe maile w zarezerwowanej domenie @example.com</li>
-            <li>Powtarzalne wyniki skryptu (seed 42), testy jednostkowe w pytest i Dockerfile</li>
-            <li>Dokumentacja w Jupyter Notebook – reguły regex, cykl statusów PO, logika biznesowa i przypadki brzegowe</li>
+            <li>Urósł ze skryptu do prawdziwej aplikacji na Windows (.exe + instalator .msi)</li>
+            <li>Każdy może z niego korzystać – bez instalowania Pythona</li>
+            <li>Testy w pytest, powtarzalne wyniki i Docker</li>
+            <li>Dostarcza dane testowe do mojego projektu Mobi</li>
           </ul>
 
-          <h2>Plik .exe i instalator MSI</h2>
-          <p>Projekt urósł ze skryptu w Pythonie do aplikacji na Windows: samodzielny plik .exe zbudowany w PyInstaller i instalator .msi stworzony w WiX Toolset. Każdy – także osoba nietechniczna – może go zainstalować i uruchomić bez Pythona. <a href="https://github.com/kamila-dudzinska/SAP-Ariba-Mock-Data-Generator-for-Procurement-Analytics/releases/tag/v1.1.0" target="_blank" rel="noopener">Pobierz instalator (v1.1.0)</a>.</p>
-
-          <h2>Historia wersji: v1.0 → v1.1</h2>
-          <p>Po kilku miesiącach wróciłam do projektu ze świeżym spojrzeniem. v1.0 skupiała się na funkcjonalności, v1.1 na wygodzie użycia i wyglądzie.</p>
-          <div class="compare-wrap">
-            <table class="compare">
-              <thead><tr><th></th><th>v1.0</th><th>v1.1</th></tr></thead>
-              <tbody>
-                <tr><th>Liczba rekordów</th><td>tylko suwak</td><td>wpisanie liczby lub suwak</td></tr>
-                <tr><th>Company Codes</th><td>jedna długa lista</td><td>4 zwarte kolumny</td></tr>
-                <tr><th>Wygląd</th><td>domyślny tkinter</td><td>ciemnozielony motyw, spójny z Mobi (granat) i Invio (śliwka)</td></tr>
-                <tr><th>Wynik</th><td>CSV, 12 kolumn</td><td>Excel: Ariba + Invoices</td></tr>
-                <tr><th>Daty</th><td>stałe: styczeń – maj 2026</td><td>wybierane przez użytkownika, do 5 lat wstecz</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h2>Dlaczego Python, a nie AI?</h2>
-          <ul>
-            <li>Skrypt jest szybszy – zestaw danych z 50 000 wierszy powstaje w niecałą minutę.</li>
-            <li>Łatwo zmienić to, czego potrzebuję – liczbę wierszy, użytkowników, datę początkową, datę dostawy i więcej.</li>
-            <li>Swoje projekty robię od A do Z – AI pomogło mi tylko z nazwami firm i użytkowników, reszta to moja praca. Wolę rozumieć logikę, żeby móc ją powtórzyć w innym środowisku.</li>
-          </ul>
-
+          <!-- Na dole: efekt końcowy + fragment kodu (obrazki w tej samej szerokości) -->
           <h2>Zrzuty ekranu</h2>
-          <figure><img class="shot" src="../../img/projects/sap-ariba/mock3.png" alt="Wygenerowane dane" loading="lazy"><figcaption>Wygenerowane dane</figcaption></figure>
-          <figure><img class="shot" src="../../img/projects/sap-ariba/mock1.png" alt="Fragment kodu" loading="lazy"><figcaption>Fragment kodu</figcaption></figure>
-
-          <!-- Wnioski – przeniesione z README projektu -->
-          <div class="lessons">
-            <h3>Debugowanie i wnioski</h3>
-            <ul>
-            <li>Początkowy błąd „Failed to load Python DLL” powodował tryb onedir w PyInstaller.</li>
-            <li>Przejście na tryb onefile rozwiązało wszystkie problemy z zależnościami.</li>
-            <li>WiX Toolset wymaga ścisłego, dwuetapowego budowania (candle → light) w tym samym katalogu co plik .wxs.</li>
-            <li>Końcowy proces pakowania jest stabilny, powtarzalny i łatwy w utrzymaniu przy kolejnych wersjach.</li>
-          </ul>
-          </div>
+          <figure><img class="shot" src="../../img/projects/sap-ariba/gui.png" alt="Aplikacja – wersja 1.1" loading="lazy"><figcaption>Aplikacja – wersja 1.1</figcaption></figure>
+          <figure><img class="shot" src="../../img/projects/sap-ariba/code.png" alt="Kod – generowanie realistycznej daty faktury" loading="lazy"><figcaption>Kod – generowanie realistycznej daty faktury</figcaption></figure>
 
         <div class="project-actions">
           <a class="btn btn-dark" href="https://github.com/kamila-dudzinska/SAP-Ariba-Mock-Data-Generator-for-Procurement-Analytics" target="_blank" rel="noopener">Zobacz kod na GitHubie</a>

@@ -49,48 +49,31 @@
             <li class="tag">DAX</li>
         </ul>
 
-        <!-- Podsumowanie: problem → rozwiązanie → efekt -->
-        <div class="summary">
-          <div><h3>Problem</h3><p>Chciałam odwzorować pełny proces analityczny w firmie (ETL) od początku do końca – a nie tylko zrobić wykres.</p></div>
-          <div><h3>Rozwiązanie</h3><p>Dane sprzedażowe Superstore z Kaggle, zanonimizowane i przekształcone w moją fikcyjną markę Vilio: oczyszczone w pandas, załadowane do SQLite jako model gwiazdy, przekształcone w Power Query i zwizualizowane w Power BI z miarami DAX.</p></div>
-          <div><h3>Efekt</h3><p>Interaktywny raport sprzedaży z kartami KPI, analizą w czasie, fragmentatorami i nawigacją – w spójnym stylu wizualnym z moim własnym logo.</p></div>
-        </div>
-
-        <!-- GIF ładuje się prosto z repozytorium projektu: podmiana pliku na GitHubie = nowy GIF na stronie -->
+        <!-- Obrazek główny -->
         <img class="shot" src="https://raw.githubusercontent.com/kamila-dudzinska/VIlio-Sales-Analytics-ETL-Process-and-Dashboard/main/images/overview.gif" alt="Dashboard Vilio – przegląd">
 
-          <h2>Proces ETL</h2>
-          <ol>
-            <li><strong>Czyszczenie danych w Python/pandas</strong> – konwersja typów, uzupełnienie braków, usunięcie duplikatów, eksport do czystego pliku CSV.</li>
-            <li><strong>Eksport do SQL</strong> – dane załadowane do SQLite funkcją load_to_sql().</li>
-            <li><strong>Modelowanie danych</strong> – tabele faktów i wymiarów (SalesFact, DimRegion, DimCustomer, DimProduct) w schemacie gwiazdy.</li>
-            <li><strong>Power Query</strong> – dalsze transformacje: formaty dat, rozdzielanie kolumn, zamiana wartości.</li>
-            <li><strong>Model danych</strong> – relacje jeden do wielu, tabela Kalendarz do analizy w czasie i osobna tabela ze wszystkimi miarami DAX (np. marża %, % zamówień z rabatem, nowi klienci).</li>
-            <li><strong>Wizualizacje i UI/UX</strong> – karty KPI, wykresy liniowe, słupkowe i pierścieniowe, fragmentatory z przyciskiem „Wyczyść filtry”, ikony nawigacji i formatowanie warunkowe.</li>
-          </ol>
+        <!-- Krótki opis: co to za projekt -->
+        <p class="project-intro">Vilio to raport sprzedaży fikcyjnego sklepu internetowego z moją własną marką i logo. Pokazuje cały proces analityczny od początku do końca: od surowych danych do interaktywnego dashboardu w Power BI.</p>
 
-          <h2>Plany rozbudowy</h2>
+        <!-- Podsumowanie: problem biznesowy → rozwiązanie → efekt -->
+        <div class="summary">
+          <div><h3>Problem biznesowy</h3><p>Firma potrzebuje czegoś więcej niż wykresu: surowe dane sprzedażowe trzeba oczyścić, zamodelować i zamienić w raport, z którego menedżerowie naprawdę skorzystają.</p></div>
+          <div><h3>Rozwiązanie</h3><p>Dane Superstore z Kaggle oczyszczone w Pythonie (pandas), załadowane do SQLite jako model gwiazdy, przekształcone w Power Query i zwizualizowane w Power BI z miarami DAX.</p></div>
+          <div><h3>Efekt</h3><p>Interaktywny raport sprzedaży z kartami KPI, analizą w czasie, filtrami i nawigacją między stronami – w jednym spójnym stylu.</p></div>
+        </div>
+
+          <h2>Dlaczego warto zobaczyć</h2>
           <ul>
-            <li>Strona „Podsumowanie” z kluczowymi KPI i trendami</li>
-            <li>Obsługa błędów (try/except) i logowanie w skrypcie czyszczącym</li>
-            <li>Tooltipy w Power BI dla lepszej interakcji</li>
-            <li>Publikacja raportu w Power BI Service</li>
+            <li>Pełny proces ETL w jednym projekcie: Python → SQL → Power BI</li>
+            <li>Porządny model gwiazdy z tabelami faktów i wymiarów</li>
+            <li>Dbałość o detale UI – kolory, ikonki, przycisk „Wyczyść filtry”</li>
+            <li>Własna marka (nazwa, logo, styl) nadaje mu profesjonalny wygląd</li>
           </ul>
 
+          <!-- Na dole: efekt końcowy + fragment kodu (obrazki w tej samej szerokości) -->
           <h2>Zrzuty ekranu</h2>
-          <figure><img class="shot" src="../../img/projects/vilio/star_schema.png" alt="Power BI – model gwiazdy" loading="lazy"><figcaption>Power BI – model gwiazdy</figcaption></figure>
+          <figure><img class="shot" src="../../img/projects/vilio/sales_dashboard.png" alt="Power BI – dashboard sprzedaży" loading="lazy"><figcaption>Power BI – dashboard sprzedaży</figcaption></figure>
           <figure><img class="shot" src="../../img/projects/vilio/table_normalization.png" alt="SQL – normalizacja tabeli do modelu gwiazdy" loading="lazy"><figcaption>SQL – normalizacja tabeli do modelu gwiazdy</figcaption></figure>
-
-          <!-- Wnioski – przeniesione z README projektu -->
-          <div class="lessons">
-            <h3>Wnioski</h3>
-            <ul>
-            <li>Praca z ETL w Pythonie nauczyła mnie, jak ważna jest kontrola błędów i walidacja danych.</li>
-            <li>Modelowanie danych w SQL pokazało, że dobrze zaprojektowane relacje znacząco przyspieszają analizę.</li>
-            <li>Power BI wymaga dbałości o szczegóły w UI – nawet drobne elementy (kolor, ikonka, fragmentator) wpływają na odbiór raportu.</li>
-            <li>Tworzenie własnej marki (logo, nazwa, styl) nadaje projektowi charakter i profesjonalizm.</li>
-          </ul>
-          </div>
 
         <div class="project-actions">
           <a class="btn btn-dark" href="https://github.com/kamila-dudzinska/VIlio-Sales-Analytics-ETL-Process-and-Dashboard" target="_blank" rel="noopener">Zobacz kod na GitHubie</a>

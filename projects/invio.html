@@ -49,57 +49,31 @@
             <li class="tag">Frankfurter API</li>
         </ul>
 
-        <!-- Podsumowanie: problem → rozwiązanie → efekt -->
-        <div class="summary">
-          <div><h3>Problem</h3><p>Price mismatches between a PO and an invoice block payments. Checking hundreds of entries and sending follow-ups to buyers by hand takes a lot of time.</p></div>
-          <div><h3>Solution</h3><p>Invio merges SAP Ariba PO data with invoice data, finds received POs whose invoice is on hold, converts the amounts to EUR with current ECB rates and sends each requestor one e-mail with all their POs out of tolerance.</p></div>
-          <div><h3>Result</h3><p>On test data: 2,500 POs → 223 received POs with an invoice on hold → 172 price mismatches above tolerance → only 20 e-mails, one per requestor. Plus a PDF report with statistics for the administrator.</p></div>
-        </div>
-
-        <!-- Obrazek główny: górna część aktualnego raportu PDF (output/Statistics.pdf z repozytorium) -->
+        <!-- Obrazek główny -->
         <img class="shot" src="../img/projects/invio/report_invio.png" alt="Invio – Price Mismatch Report">
 
-          <h2>How it works</h2>
-          <ol>
-            <li>Merges the purchase order table (Ariba) with the invoice table by PO number.</li>
-            <li>Looks for POs with the status “received” in Ariba and “hold” in the invoice table.</li>
-            <li>Converts all amounts to EUR with current ECB rates from the Frankfurter API. Without internet, fixed rates are used.</li>
-            <li>Calculates the net amount difference – in EUR and in % of the PO amount.</li>
-            <li>If the difference is greater than 200 EUR or 5% of the PO value, the PO goes to the requestor’s list. Each requestor gets ONE e-mail with a table of all their POs (PO number, both amounts, difference in EUR and in %).</li>
-            <li>The administrator gets a visual PDF report with statistics.</li>
-            <li>Safe test mode: DRY_RUN = True opens only one e-mail for preview – nothing is sent.</li>
-          </ol>
+        <!-- Krótki opis: co to za projekt -->
+        <p class="project-intro">Invio is a Python tool for the Accounts Payable team. It compares purchase orders from SAP Ariba with invoices, finds price differences and asks the right people to clarify them – automatically.</p>
 
-          <h2>The report contains</h2>
+        <!-- Podsumowanie: problem biznesowy → rozwiązanie → efekt -->
+        <div class="summary">
+          <div><h3>Business problem</h3><p>When the invoice amount differs from the PO, the invoice is put on hold and the supplier waits for payment. Checking hundreds of entries and chasing buyers by hand takes hours.</p></div>
+          <div><h3>Solution</h3><p>Invio matches POs with invoices on hold, converts amounts to EUR with live ECB rates and flags every difference above 200 EUR or 5%. Each requestor gets one e-mail with all their POs to clarify.</p></div>
+          <div><h3>Result</h3><p>On test data: 2,500 POs → 172 price mismatches → only 20 e-mails, plus a PDF report with statistics for the administrator.</p></div>
+        </div>
+
+          <h2>Why it’s worth a look</h2>
           <ul>
-            <li>KPIs: POs with invoice, received POs with invoice on hold, POs out of tolerance, e-mails created</li>
-            <li>Invoice status – all statuses</li>
-            <li>Price mismatch – direction (invoice above / below PO) and size of the difference (%)</li>
-            <li>Net difference to clarify – per currency (in EUR)</li>
-            <li>Top 5 requestors with the most price mismatches</li>
+            <li>Solves a real, everyday problem of AP teams</li>
+            <li>Fewer overdue invoices and less risk of supplier issues</li>
+            <li>One click instead of hours of manual checks and follow-ups</li>
+            <li>Safe test mode – nothing is sent until you decide</li>
           </ul>
 
-          <h2>What’s new</h2>
-          <ul>
-            <li><strong>One e-mail per requestor</strong> – all POs to clarify in one HTML table (172 e-mails → 20), the same as in my Mobi project.</li>
-            <li><strong>Live currency rates</strong> from the Frankfurter API (ECB), with fixed rates as a fallback when offline.</li>
-            <li><strong>Absolute tolerance in EUR</strong> – a difference above 200 EUR (or 5% of the PO value) needs clarification, whatever the PO currency.</li>
-            <li>The PDF report uses the Calibri font, so Polish characters (ł, ń, ś…) are displayed correctly.</li>
-            <li>Test data uses @example.com e-mail addresses (a domain reserved for testing), so no real person can receive an e-mail.</li>
-          </ul>
-
-          <h2>Why it matters</h2>
-          <ul>
-            <li>Addresses a real operational problem that requires repetitive checks and follow-ups</li>
-            <li>Helps reduce overdue invoices and the risk of supplier issues or reputational damage</li>
-            <li>Built for a typical corporate environment with a logged-in Outlook</li>
-            <li>Dedicated to SAP Ariba, but easy to adapt to reports from any other platform</li>
-          </ul>
-
+          <!-- Na dole: efekt końcowy + fragment kodu (obrazki w tej samej szerokości) -->
           <h2>Screenshots</h2>
-          <figure><img class="shot shot-narrow" src="../img/projects/invio/report_full.png" alt="Full PDF report for the administrator" loading="lazy"><figcaption>Full PDF report for the administrator</figcaption></figure>
+          <figure><img class="shot" src="../img/projects/invio/admin_email.png" alt="E-mail to the administrator with the PDF report" loading="lazy"><figcaption>E-mail to the administrator with the PDF report</figcaption></figure>
           <figure><img class="shot" src="../img/projects/invio/invio_main.png" alt="Code – data load, clean &amp; merge" loading="lazy"><figcaption>Code – data load, clean &amp; merge</figcaption></figure>
-
 
         <div class="project-actions">
           <a class="btn btn-dark" href="https://github.com/kamila-dudzinska/Invio" target="_blank" rel="noopener">View code on GitHub</a>

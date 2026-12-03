@@ -49,48 +49,31 @@
             <li class="tag">Frankfurter API</li>
         </ul>
 
-        <!-- Podsumowanie: problem → rozwiązanie → efekt -->
-        <div class="summary">
-          <div><h3>Problem</h3><p>Kupcy często zapominają zaksięgować przyjęcie towaru (GR) w SAP Ariba. Bez niego faktury nie mogą zostać zapłacone, a przypominanie każdemu z osobna to powtarzalna praca.</p></div>
-          <div><h3>Rozwiązanie</h3><p>Mobi czyta eksport zamówień z SAP Ariba, szuka PO w statusie „ordered”, których data dostawy minęła ponad 3 dni temu, pomija małe PO płacone z Auto-GR i wysyła każdemu requestorowi jeden mail z tabelką wszystkich jego PO.</p></div>
-          <div><h3>Efekt</h3><p>Jednym kliknięciem oszczędza sporo FTE, a administrator od razu widzi realny stan procesu GR.</p></div>
-        </div>
-
-        <!-- Obrazek główny: górna część aktualnego raportu PDF (report.pdf z repozytorium) -->
+        <!-- Obrazek główny -->
         <img class="shot" src="../../img/projects/mobi/report_admin.png" alt="Mobi – raport GR Missing">
 
-          <h2>Jak działa program</h2>
-          <ol>
-            <li>Czyta dane o zamówieniach z eksportu CSV (dane mockowe SAP Ariba z mojego generatora).</li>
-            <li>Wyszukuje PO w statusie „ordered” (zamówione), których data dostawy minęła ponad 3 dni temu → brak GR.</li>
-            <li>Pomija PO poniżej 500 EUR – płacą się z Auto-GR, bez ręcznego przyjęcia.</li>
-            <li>Korzysta z aktualnych kursów EBC z API Frankfurter; bez internetu używa kursów stałych.</li>
-            <li>Każdy requestor dostaje JEDEN mail z tabelką wszystkich swoich PO (numer PO, dostawca, data dostawy, kwota + waluta).</li>
-            <li>Administrator dostaje raport PDF ze statystykami.</li>
-            <li>Bezpieczny tryb testowy (DRY_RUN = True) otwiera tylko 3 podglądy maili; tryb właściwy wysyła przypomnienia od razu.</li>
-          </ol>
+        <!-- Krótki opis: co to za projekt -->
+        <p class="project-intro">Mobi to automatyzacja w Pythonie dla procesu Purchase-to-Pay. Znajduje w SAP Ariba zamówienia, które wciąż czekają na przyjęcie towaru (GR), i jednym kliknięciem przypomina o nich kupcom.</p>
 
-          <h2>Raport zawiera</h2>
+        <!-- Podsumowanie: problem biznesowy → rozwiązanie → efekt -->
+        <div class="summary">
+          <div><h3>Problem biznesowy</h3><p>Kupcy często zapominają zaksięgować przyjęcie towaru. Bez niego faktura nie może zostać zapłacona, a przypominanie każdemu z osobna to wolna, powtarzalna praca.</p></div>
+          <div><h3>Rozwiązanie</h3><p>Mobi czyta eksport zamówień z SAP Ariba, szuka PO dostarczonych ponad 3 dni temu bez GR, pomija małe zamówienia płacone z Auto-GR (poniżej 500 EUR) i wysyła każdemu kupcowi jeden mail z tabelką wszystkich jego PO.</p></div>
+          <div><h3>Efekt</h3><p>Jedno kliknięcie oszczędza sporo FTE, a administrator dostaje raport PDF z aktualnym obrazem procesu GR.</p></div>
+        </div>
+
+          <h2>Dlaczego warto zobaczyć</h2>
           <ul>
-            <li>KPI: liczba PO, przypomniani requestorzy, PO bez GR, utworzone maile</li>
-            <li>Status PO – wszystkie statusy</li>
-            <li>Brak GR – wiek zaległości (dni od daty dostawy)</li>
-            <li>Brak GR – zablokowana wartość w podziale na waluty</li>
-            <li>5 requestorów z największą liczbą PO bez GR</li>
+            <li>Powstał z mojego doświadczenia jako Key User SAP Ariba</li>
+            <li>Jeden czytelny mail na kupca zamiast dziesiątek przypomnień</li>
+            <li>Aktualne kursy walut EBC, a bez internetu kursy stałe</li>
+            <li>Łatwo go dopasować do SAP MM lub innego systemu zakupowego</li>
           </ul>
 
-          <h2>Nowości</h2>
-          <ul>
-            <li><strong>Próg Auto-GR (500 EUR)</strong> – PO poniżej progu są pomijane, bo płacą się bez ręcznego GR.</li>
-            <li><strong>Aktualne kursy walut</strong> z API Frankfurter (EBC), a bez internetu kursy stałe.</li>
-          </ul>
-
+          <!-- Na dole: efekt końcowy + fragment kodu (obrazki w tej samej szerokości) -->
           <h2>Zrzuty ekranu</h2>
           <figure><img class="shot" src="../../img/projects/mobi/email_buyer.png" alt="Mail do kupca – wszystkie PO w jednej tabelce" loading="lazy"><figcaption>Mail do kupca – wszystkie PO w jednej tabelce</figcaption></figure>
-          <figure><img class="shot shot-narrow" src="../../img/projects/mobi/report_full.png" alt="Pełny raport PDF dla administratora" loading="lazy"><figcaption>Pełny raport PDF dla administratora</figcaption></figure>
-          <figure><img class="shot" src="../../img/projects/mobi/admin_email.png" alt="Mail do administratora" loading="lazy"><figcaption>Mail do administratora</figcaption></figure>
           <figure><img class="shot" src="../../img/projects/mobi/api.png" alt="Kod – kursy walut z API Frankfurter" loading="lazy"><figcaption>Kod – kursy walut z API Frankfurter</figcaption></figure>
-
 
         <div class="project-actions">
           <a class="btn btn-dark" href="https://github.com/kamila-dudzinska/Mobi---PTP" target="_blank" rel="noopener">Zobacz kod na GitHubie</a>
